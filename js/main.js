@@ -29,6 +29,36 @@ let noticias = [
         titulo: "Aumentan un 200% las consultas por ansiedad laboral entre jóvenes",
         descripcion: "Profesionales de la salud mental alertan sobre una 'generación quemada' antes de los 30. Los principales desencadenantes son la sobrecarga laboral, el home office sin límites y el miedo constante a ser reemplazado. 'No es falta de voluntad, es falta de aire', resume una psicóloga especializada.",
         imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQeHcgQjyeO5CIs3XHD-jeO_ZWeB-ymg4CVQ&s"
+    },
+    {
+        titulo: "Lewis Hamilton recordó 'quién es' y gana su primer carrera con Ferrari en Barcelona.",
+        descripcion: "Tras un conmovedora interacción con un fanático, quien le gritó al siete veces campeón del mundo que 'recuerde quién es', Hamilton se hace con el Gran Premio de Barecelona, cortando con la implacable racha de Kimi Antonelli, quien actualmente ocupa su ex asiento en Mercedes. En redes, los usuarios hacen alusión a un meme de su actual pareja, Kim Kardashian, en el que ella afirma: 'Soy Kim Kardashian, puedo traer de vuelta lo que sea'.",
+        imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJsnOZhh-ASdCrkdz7v2yTLGwLqN5sLW8sgZJklZxQ2A&s=10"
+    }, 
+    {
+        titulo: "De los creadores del FOMO, ha llegado el 'F.O.B.O'",
+        descripcion: "El nuevo término tendencia ya no es FOMO (fear of missing out), sino 'F.O.B.O': fear of becoming obsolete. Este acrónimo ha adquirido gran popularidad en redes sociales frente al avance de la inteligencia artificial, y expresa el pánico de estudiantes y profesionales por ser reemplazados por ella. ",
+        imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbpR__WRdS0k3R2mKJVkQVMVlQe261Lj1l9UHNygWtGg&s=10"
+    },
+    {
+        titulo: "'You seem pretty sad for a girl so in love', el nuevo disco de Olivia Rodrigo que ha destronado a gigantes de la industria.",
+        descripcion: "A tan solo una semana de su lanzamiento, el concepto del nuevo album estudio de Olivia Rodrigo sigue resultando fascinante. Tiene un lado A lleva por título 'Girl so in love' con canciones esperanzadoras y románticas. Mientras tanto, el lado B se titula 'You seem pretty sad' y se enfoca en la melancolía y el desgaste de las relaciones amorosas.",
+        imagen: "https://pbs.twimg.com/media/HJVRhzAX0AEso0I.png"
+    },
+    {
+        titulo: "Tendencias de Moda Invierno 2026",
+        descripcion: "Las tendencias de invierno 2026 consolidan un guardarropa que equilibra la sofisticación atemporal con texturas audaces y siluetas envolventes, desplazando los clásicos neutros aburridos por paletas cargadas de personalidad. La temporada se define por el regreso de estructuras imponentes, el auge del estilo preppy reinventado y una fuerte inclinación hacia la comodidad maximalista",
+        imagen: "https://media.gq.com.mx/photos/688d246a082baba75cbab0fb/16:9/w_2992,h_1683,c_limit/Ilustracio%CC%81n_mejores_tendencias_en_moda_masculina_para_oton%CC%83o-invierno_2025-2026%20(1).jpg"
+    },
+    {
+        titulo: "Alivio en el petróleo",
+        descripcion: "El petróleo Brent y WTI ha descendido a la zona de los $80 y $76-$77 por barril, respectivamente, impulsado por una menor prima de riesgo geopolítico tras un potencial acuerdo entre EE.UU. e Irán, la reapertura del Estrecho de Hormuz y una mayor oferta de crudo iraní. Esta caída se ve agravada por una desaceleración en la demanda global, particularmente en China y Europa, resultando en una corrección significativa de precios. Encuentre más análisis de mercado sobre la situación del petróleo en XTB.",
+        imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUEZJNwGBMEguEbwzI3ATtP3soB4iXU7W0uVXIuGWDcQ&s=10"
+    }, 
+    {
+        titulo: "Si fuera candidato, Messi ganaría la presidencia por goleada",
+        descripcion: "En vísperas del torneo global, una consultora de opinión pública decidió armar una encuesta de simulación política bastante singular. Le preguntaron a los argentinos: si Lionel Messi y Diego Maradona fueran los únicos candidatos en un balotaje para elegir presidente de la Nación, ¿a quién votarían? El resultado fue un triunfo aplastante para el actual capitán: Messi obtuvo el 58,1% de los votos, frente a un escaso 9,9% para Maradona. El 31,3% restante aseguró que preferiría votar en blanco o no elegiría a ninguno.",
+        imagen: "https://fotos.perfil.com/2022/12/21/trim/987/555/lio-1477363.jpg"
     }
 
 ];
