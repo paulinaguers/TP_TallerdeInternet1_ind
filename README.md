@@ -9,7 +9,7 @@ Este es un proyecto de un portal de noticias con panel de administración, cotiz
 ### Opción 1: GitHub Pages
 
 Accede directamente desde:
-https://kevdea247.github.io/Taller_De_InternetTPGrupal/
+https://paulinaguers.github.io/TP_TallerdeInternet1_ind/
 
 ### Opción 2: Abrir directamente en el navegador
 
@@ -51,7 +51,7 @@ Este proyecto utiliza la API externa DummyJSON para la autenticación.
 El proyecto está organizado en diferentes carpetas para facilitar su mantenimiento:
 
 * css/: contiene los estilos visuales del sitio (colores, tipografías y diseño).
-* js/: incluye la lógica y funcionalidades dinámicas (interacción, autenticación y gestión de noticias).
+* js/: incluye la lógica y funcionalidades dinámicas (interacción, botonera de categorías, autenticación y gestión de noticias).
 * assets/: almacena recursos multimedia como imágenes e íconos.
 * index.html: punto de entrada principal del sitio.
 * admin.html: vista correspondiente al panel de administración.
