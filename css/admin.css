@@ -287,3 +287,60 @@ button:hover {
     padding-bottom: 90px;
   }
 }
+
+/* BOTONERA Y COMPONENTES DE CATEGORÍAS (ARTE) */
+.botonera-categorias {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.btn-cat {
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    width: auto; 
+    margin-top: 0;
+}
+
+/* Colores temáticos y transiciones */
+.cat-todas { background-color: #e2e8f0; color: #1e293b; }
+.cat-todas:hover, .cat-todas.activa { background-color: #1e293b; color: #ffffff; }
+
+.cat-tecnologia { background-color: #fee2e2; color: #991b1b; }
+.cat-tecnologia:hover, .cat-tecnologia.activa { background-color: #ef4444; color: #ffffff; }
+
+.cat-economia { background-color: #fef3c7; color: #92400e; }
+.cat-economia:hover, .cat-economia.activa { background-color: #f59e0b; color: #ffffff; }
+
+.cat-sociedad { background-color: #dcfce7; color: #166534; }
+.cat-sociedad:hover, .cat-sociedad.activa { background-color: #22c55e; color: #ffffff; }
+
+.cat-deportes { background-color: #e0f2fe; color: #075985; }
+.cat-deportes:hover, .cat-deportes.activa { background-color: #0ea5e9; color: #ffffff; }
+
+.cat-arte { background-color: #f3e8ff; color: #6b21a8; }
+.cat-arte:hover, .cat-arte.activa { background-color: #a855f7; color: #ffffff; }
+
+/* Etiquetas dentro de las tarjetas de noticias */
+.noticia-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 12px 0 8px 0;
+}
+
+.tag-badge {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
