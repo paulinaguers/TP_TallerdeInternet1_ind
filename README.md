@@ -1,6 +1,6 @@
 # Portal de Noticias - DigitalData
 
-Este es un proyecto de un portal de noticias con panel de administración, cotización del dólar en tiempo real y modo oscuro / modo claro.
+Este es un proyecto de un portal de noticias con renderizado según una categoría seleccionada, panel de administración, cotización del dólar en tiempo real y modo oscuro / modo claro.
 
 ---
 
@@ -25,6 +25,7 @@ Para visualizar e interactuar con el portal de noticias localmente:
 ## Credenciales de Administrador
 
 Este proyecto utiliza la API externa DummyJSON para la autenticación.
+El link de la misma es el siguiente: https://dummyjson.com/docs/auth#auth-login
 
 * Usuario: emilys
 * Contraseña: emilyspass
@@ -43,6 +44,12 @@ Este proyecto utiliza la API externa DummyJSON para la autenticación.
 * Eliminar noticias
 * Volver a la pagina pricipal
 * Cerrar sesión
+
+---
+
+## Cotización del dolar
+
+*La API consultada fue la siguiente: https://bluelytics.com.ar/#!/api
 
 ---
 
