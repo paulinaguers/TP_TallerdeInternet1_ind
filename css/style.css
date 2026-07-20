@@ -132,3 +132,106 @@ footer {
         grid-template-columns: 1fr !important; /* Las tarjetas se ponen en una sola fila vertical */
     }
 }
+
+/* BOTONERA Y COMPONENTES DE CATEGORÍAS (ARTE) */
+.botonera-categorias {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.btn-cat {
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    width: auto; 
+    margin-top: 0;
+}
+
+/* Colores temáticos y transiciones */
+.cat-todas { background-color: #e2e8f0; color: #1e293b; }
+.cat-todas:hover, .cat-todas.activa { background-color: #1e293b; color: #ffffff; }
+
+.cat-tecnologia { background-color: #fee2e2; color: #991b1b; }
+.cat-tecnologia:hover, .cat-tecnologia.activa { background-color: #ef4444; color: #ffffff; }
+
+.cat-economia { background-color: #fef3c7; color: #92400e; }
+.cat-economia:hover, .cat-economia.activa { background-color: #f59e0b; color: #ffffff; }
+
+.cat-sociedad { background-color: #dcfce7; color: #166534; }
+.cat-sociedad:hover, .cat-sociedad.activa { background-color: #22c55e; color: #ffffff; }
+
+.cat-deportes { background-color: #e0f2fe; color: #075985; }
+.cat-deportes:hover, .cat-deportes.activa { background-color: #0ea5e9; color: #ffffff; }
+
+.cat-arte { background-color: #f3e8ff; color: #6b21a8; }
+.cat-arte:hover, .cat-arte.activa { background-color: #a855f7; color: #ffffff; }
+
+/* Etiquetas dentro de las tarjetas de noticias */
+.noticia-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 12px 0 8px 0;
+}
+
+.tag-badge {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ========================================================
+   EFECTO GLOW DINÁMICO PARA LAS TARJETAS DE NOTICIAS
+   ======================================================== */
+.noticia-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    border: 1px solid #dee2e6; /* Borde inicial sutil */
+}
+
+.noticia-card:hover {
+    transform: translateY(-5px); /* Pequeño salto hacia arriba */
+    
+    /* Usamos la variable inyectada por JS para crear la sombra brillante difuminada */
+    box-shadow: 0 10px 30px var(--color-shadow, rgba(0, 0, 0, 0.15));
+    
+    /* Hace que el borde de la tarjeta también tome el color temático */
+    border-color: var(--color-shadow);
+}
+
+/* Ajuste sutil para cuando el modo oscuro esté encendido */
+body.modo-oscuro .noticia-card {
+    border: 1px solid #444444;
+}
+body.modo-oscuro .noticia-card:hover {
+    /* En modo oscuro aumentamos la opacidad de la sombra para que resalte más el neón */
+    box-shadow: 0 10px 35px var(--color-shadow);
+}
+
+.noticia-card {
+    /* Agregamos transiciones suaves para que el salto y la sombra no sean bruscos */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    border: 1px solid #dee2e6; /* Borde sutil inicial */
+}
+
+.noticia-card:hover {
+    transform: translateY(-5px); /* Eleva levemente la tarjeta */
+    
+    /* Leemos la variable --color-shadow inyectada por JS.
+       Si el valor es #111115 (pestaña Todas), aplicará una sombra gris oscura/negra muy elegante.
+       Si el valor es el de una categoría (ej: verde de Sociedad), brillará con ese color.
+    */
+    box-shadow: 0 12px 28px var(--color-shadow, rgba(0, 0, 0, 0.15));
+    
+    /* Hace que el borde de la tarjeta también combine con la iluminación */
+    border-color: var(--color-shadow);
+}

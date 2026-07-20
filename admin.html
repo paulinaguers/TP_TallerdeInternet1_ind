@@ -10,6 +10,7 @@
 
   <main class="contenedor">
 
+    <!-- Sección de Autenticación -->
     <section id="zonaLogin">
       <section id="login" class="tarjeta">
         <h1>Login administrador</h1>
@@ -26,43 +27,72 @@
       </section>
     </section>
 
+    <!-- Sección de Bienvenida (Controlada por JS) -->
     <section id="zonaBienvenida" class="tarjeta oculto">
       <h1>Bienvenido</h1>
       <button id="btnSalir">Cerrar sesión</button>
     </section>
 
+    <!-- Panel Operativo del CRUD -->
     <section id="panel" class="oculto">
       
       <div class="tarjeta form-agregar">
         <h1>Panel de administrador</h1>
         <p>Desde acá podés agregar o eliminar noticias.</p>
+        
         <section class="buscador">
-          <input type="text" id="buscador-admin" placeholder="🔍 Buscar noticia por título..." >
-          </section>
+          <input type="text" id="buscador-admin" placeholder="🔍 Buscar noticia por título...">
+        </section>
         
         <input type="text" id="nuevo-titulo" placeholder="Título de la noticia">
         <input type="text" id="nuevo-imagen" placeholder="URL de la imagen (opcional)">
         <textarea id="nuevo-texto" placeholder="Texto/Descripción de la noticia"></textarea>
-        <div style="display:flex;gap:10px;">
-          <button id="guardar">Agregar noticia</button>
-          <button id="cancelar-edicion" style="display:none;">Cancelar</button>
+
+        <!-- Selector Múltiple de Categorías en formato GRID -->
+        <div class="selector-categorias-admin" style="margin: 25px 0; text-align: left;">
+            <p style="margin-bottom: 12px; font-weight: 600; color: #a0aec0; font-size: 0.95rem;">
+                Categorías de la noticia (Seleccioná al menos una):
+            </p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px;">
+                <label style="cursor: pointer; display: flex; align-items: center; background: #1e1e24; padding: 8px 12px; border-radius: 6px; border: 1px solid #2d2d37;">
+                    <input type="checkbox" name="cat-admin" value="Tecnología" style="width: auto; margin: 0 8px 0 0; cursor: pointer;"> Tecnología
+                </label>
+                <label style="cursor: pointer; display: flex; align-items: center; background: #1e1e24; padding: 8px 12px; border-radius: 6px; border: 1px solid #2d2d37;">
+                    <input type="checkbox" name="cat-admin" value="Economía" style="width: auto; margin: 0 8px 0 0; cursor: pointer;"> Economía
+                </label>
+                <label style="cursor: pointer; display: flex; align-items: center; background: #1e1e24; padding: 8px 12px; border-radius: 6px; border: 1px solid #2d2d37;">
+                    <input type="checkbox" name="cat-admin" value="Sociedad" style="width: auto; margin: 0 8px 0 0; cursor: pointer;"> Sociedad
+                </label>
+                <label style="cursor: pointer; display: flex; align-items: center; background: #1e1e24; padding: 8px 12px; border-radius: 6px; border: 1px solid #2d2d37;">
+                    <input type="checkbox" name="cat-admin" value="Deportes" style="width: auto; margin: 0 8px 0 0; cursor: pointer;"> Deportes
+                </label>
+                <label style="cursor: pointer; display: flex; align-items: center; background: #1e1e24; padding: 8px 12px; border-radius: 6px; border: 1px solid #2d2d37;">
+                    <input type="checkbox" name="cat-admin" value="Arte" style="width: auto; margin: 0 8px 0 0; cursor: pointer;"> Arte
+                </label>
+            </div>
+        </div>
+
+        <!-- Acciones del Formulario -->
+        <div style="display: flex; gap: 10px;">
+            <button id="guardar">Agregar noticia</button>
+            <button id="cancelar-edicion" style="display: none;">Cancelar</button>
         </div>
       </div>
 
+      <!-- Barra Flotante de Accesos Directos (Clases acopladas con CSS) -->
       <div class="barra-flotante-acciones">
-        <button id="ver-main" class="btn-flotante-volver">🏠 Inicio </button>
-         <button id="salir" class="btn-flotante-salir">🚪 Cerrar Sesión</button>
+        <button id="ver-main" class="btn-flotante volver">🏠 Inicio</button>
+        <button id="salir" class="btn-flotante salir">🚪 Cerrar Sesión</button>
       </div>
 
+      <!-- Listado Dinámico de Artículos -->
       <div class="seccion-lista-noticias">
         <h2 class="titulo-existentes">Noticias existentes</h2>
-        <div id="lista-noticias">
-          </div>
+        <div id="lista-noticias"></div>
       </div>
 
-
     </section>
-
   </main>
 
   <script src="js/admin.js"></script>

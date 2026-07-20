@@ -41,8 +41,8 @@ function renderNoticias(textoBuscar = "") {
 
   const noticias = cargarNoticias();
 
-  // Filtramos el array basándonos en lo que viene del buscador (reutilizando tu lógica de main)
-  const noticiasFiltradas = noticias.filter(function (n) {
+  // Filtramos el array basándonos en lo que viene del buscador (reutilizando la lógica de main)
+    const noticiasFiltradas = noticias.filter(function (n) {
     const tituloMinuscula = n.titulo.toLowerCase();
     const busquedaMinuscula = textoBuscar.toLowerCase();
     return tituloMinuscula.includes(busquedaMinuscula);
@@ -108,7 +108,6 @@ function renderNoticias(textoBuscar = "") {
 const buscadorAdmin = document.getElementById("buscador-admin");
 if (buscadorAdmin) {
   buscadorAdmin.addEventListener("input", function () {
-    // Cada vez que el usuario escribe una letra, re-renderiza pasando el texto actual
     renderNoticias(buscadorAdmin.value);
   });
 }
@@ -117,36 +116,64 @@ function agregarNoticia() {
   const titulo = nuevoTitulo.value.trim();
   const texto = nuevoTexto.value.trim();
   const imagen = nuevoImagen.value.trim();
+  
+  // --- CAPTURA DE CHECKBOXES SELECCIONADOS ---
+  const checkboxes = document.querySelectorAll('input[name="cat-admin"]:checked');
+  const categoriasSeleccionadas = [];
+  checkboxes.forEach(cb => categoriasSeleccionadas.push(cb.value));
+
   if (!titulo || !texto) {
     alert('Completá todos los campos.');
     return;
   }
+  
+  // Validación de que elija al menos una categoría
+  if (categoriasSeleccionadas.length === 0) {
+    alert('Por favor, seleccioná al menos una categoría.');
+    return;
+  }
+
   const noticias = cargarNoticias();
   
   if (noticiasEnEdicion >= 0 && noticiasEnEdicion < noticias.length) {
+      // Modo edición: se actualiza el objeto incluyendo sus categorías
       noticias[noticiasEnEdicion] = { 
         titulo, 
         descripcion: texto, 
-        imagen: imagen
+        imagen: imagen,
+        categorias: categoriasSeleccionadas // <-- Guardamos las categorías elegidas
       };
       guardarNoticias(noticias);
       renderNoticias();
       nuevoTitulo.value = "";
       nuevoTexto.value = "";
       nuevoImagen.value = "";
+      
+      // Limpiamos los checkboxes al terminar de editar
+      document.querySelectorAll('input[name="cat-admin"]').forEach(cb => cb.checked = false);
+
       guardar.textContent = "Agregar noticia";
       noticiasEnEdicion = -1;
       alert('La noticia fue modificada correctamente.');
       window.location.href = 'index.html'; 
     } else {
 
-    // Modo agregar: crear noticia nueva
-    noticias.unshift({ titulo, descripcion: texto, imagen: imagen });
+    // Modo agregar: crear noticia nueva incluyendo sus categorías
+    noticias.unshift({ 
+      titulo, 
+      descripcion: texto, 
+      imagen: imagen, 
+      categorias: categoriasSeleccionadas // <-- Guardamos las categorías elegidas
+    });
     guardarNoticias(noticias);
     renderNoticias();
     nuevoTitulo.value = "";
     nuevoTexto.value = "";
     nuevoImagen.value = "";
+    
+    // Limpiamos los checkboxes al terminar de agregar
+    document.querySelectorAll('input[name="cat-admin"]').forEach(cb => cb.checked = false);
+
     alert('La noticia fue agregada correctamente.');
     window.location.href = 'index.html';
   }
@@ -161,6 +188,17 @@ function editarNoticia(index) {
   nuevoTexto.value = n.descripcion || "";
   nuevoImagen.value = n.imagen || "";
   
+  // --- COMPORTAMIENTO DE LOS CHECKBOXES EN EDICIÓN ---
+  // 1. Limpiamos cualquier marca previa
+  document.querySelectorAll('input[name="cat-admin"]').forEach(cb => cb.checked = false);
+  
+  // 2. Tildamos los checkboxes que corresponden a las categorías de esta noticia
+  const cats = n.categorias || [];
+  cats.forEach(cat => {
+    const cb = document.querySelector(`input[name="cat-admin"][value="${cat}"]`);
+    if (cb) cb.checked = true;
+  });
+
   noticiasEnEdicion = index;
   guardar.textContent = "Guardar cambios";
   
@@ -177,6 +215,9 @@ function cancelarEdicion() {
   nuevoTexto.value = "";
   nuevoImagen.value = "";
   
+  // Limpiamos las marcas de los checkboxes al cancelar
+  document.querySelectorAll('input[name="cat-admin"]').forEach(cb => cb.checked = false);
+
   noticiasEnEdicion = -1;
   guardar.textContent = "Agregar noticia";
   

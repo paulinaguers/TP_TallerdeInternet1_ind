@@ -55,7 +55,7 @@ function obtenerCotizacionPorFecha(fecha) {
                 if (data.blue && data.oficial) {
                     mostrarCotizacion(data, `Cotización del ${formatearFechaDDMMAAAA(fecha)}`, fecha);
                 } else {
-                    resultado.innerHTML = "<p> No hay datos disponibles para esta fecha. Probá con otra fecha (ej: 2026-05-15).</p>";
+                    resultado.innerHTML = "<p> No hay datos disponibles para esta fecha. Probá con otra fecha .</p>";
                 }
             })
             .catch(error => {
@@ -80,7 +80,7 @@ function obtenerUltimaCotizacion() {
                 console.error("Error:", error);
                 resultado.innerHTML = "<p> Error al cargar la cotización actual.</p>";
             });
-    }, 1000); // <-- 1 segundo de espera para que el usuario vea el emoji del reloj de arena
+    }, 1000); // <-- 1 segundo de espera 
 }
 
 // ESCUCHAR EL ENVÍO DEL FORMULARIO
